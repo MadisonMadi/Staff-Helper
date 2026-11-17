@@ -36,7 +36,8 @@ public class SkinGrabberCommand {
 
         context.getSource().sendFeedback(Component.literal("Staff Helper » Opening skin viewer for: " + playerName).withColor(0x00FF00));
 
-        client.execute(() -> client.setScreen(new SkinViewScreen(playerName)));
+        // Updated client.setScreen because screen methods moved into Gui class
+        client.execute(() -> client.gui.setScreen(new SkinViewScreen(playerName)));
 
         return 1;
     }

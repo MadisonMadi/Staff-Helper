@@ -6,10 +6,13 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.Identifier;
@@ -24,10 +27,11 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public class PlayerModelRenderer {
-    private static PlayerModel wideModel;
-    private static PlayerModel slimModel;
-    private static PlayerModel wideModelNoOverlay;
-    private static PlayerModel slimModelNoOverlay;
+    // Upodated because PlayerModel replaced with Model.Simple
+    private static Model.Simple wideModel;
+    private static Model.Simple slimModel;
+    private static Model.Simple wideModelNoOverlay;
+    private static Model.Simple slimModelNoOverlay;
 
     private static final Map<String, Identifier> skinCache = new HashMap<>();
     private static final Map<String, Boolean> skinSlimCache = new HashMap<>();
@@ -42,7 +46,7 @@ public class PlayerModelRenderer {
 
         bakeModelsOnce(client);
         PlayerSkinInfo skinInfo = getSkinInfo(playerName, client);
-        PlayerModel model = chooseModel(skinInfo.slim, showOverlay);
+        Model.Simple model = chooseModel(skinInfo.slim, showOverlay);
         Identifier textureId = skinInfo.textureId;
 
         float modelHeight = 2.125F;
@@ -56,28 +60,27 @@ public class PlayerModelRenderer {
 
     private static void bakeModelsOnce(Minecraft client) {
         if (wideModel != null) return;
-        EntityModelSet entityModels = client.getEntityModels();
-        wideModel = new PlayerModel(entityModels.bakeLayer(ModelLayers.PLAYER), false);
-        slimModel = new PlayerModel(entityModels.bakeLayer(ModelLayers.PLAYER_SLIM), true);
-
-        wideModelNoOverlay = new PlayerModel(entityModels.bakeLayer(ModelLayers.PLAYER), false);
-        wideModelNoOverlay.jacket.visible = false;
-        wideModelNoOverlay.hat.visible = false;
-        wideModelNoOverlay.leftSleeve.visible = false;
-        wideModelNoOverlay.rightSleeve.visible = false;
-        wideModelNoOverlay.leftPants.visible = false;
-        wideModelNoOverlay.rightPants.visible = false;
-
-        slimModelNoOverlay = new PlayerModel(entityModels.bakeLayer(ModelLayers.PLAYER_SLIM), true);
-        slimModelNoOverlay.jacket.visible = false;
-        slimModelNoOverlay.hat.visible = false;
-        slimModelNoOverlay.leftSleeve.visible = false;
-        slimModelNoOverlay.rightSleeve.visible = false;
-        slimModelNoOverlay.leftPants.visible = false;
-        slimModelNoOverlay.rightPants.visible = false;
+        EntityModelSet sets = client.getEntityModels();
+        wideModel = bake(sets, ModelLayers.PLAYER, true);
+        slimModel = bake(sets, ModelLayers.PLAYER_SLIM, true);
+        wideModelNoOverlay = bake(sets, ModelLayers.PLAYER, false);
+        slimModelNoOverlay = bake(sets, ModelLayers.PLAYER_SLIM, false);
     }
 
-    private static PlayerModel chooseModel(boolean slim, boolean showOverlay) {
+    private static Model.Simple bake(EntityModelSet sets, ModelLayerLocation layer, boolean showOverlay) {
+        ModelPart root = sets.bakeLayer(layer);
+        if (!showOverlay) {
+            root.getChild("head").getChild("hat").visible = false;
+            root.getChild("body").getChild("jacket").visible = false;
+            root.getChild("left_arm").getChild("left_sleeve").visible = false;
+            root.getChild("right_arm").getChild("right_sleeve").visible = false;
+            root.getChild("left_leg").getChild("left_pants").visible = false;
+            root.getChild("right_leg").getChild("right_pants").visible = false;
+        }
+        return new Model.Simple(root, RenderTypes::entityTranslucent);
+    }
+
+    private static Model.Simple chooseModel(boolean slim, boolean showOverlay) {
         if (showOverlay) {
             return slim ? slimModel : wideModel;
         } else {

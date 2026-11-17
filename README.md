@@ -1,6 +1,6 @@
 # Staff Helper
 
-![Minecraft Version](https://img.shields.io/badge/Minecraft-26.1+26.1.2-blue)
+![Minecraft Version](https://img.shields.io/badge/Minecraft-26.2+26.3-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Mod Loader](https://img.shields.io/badge/Mod%20Loader-Fabric-orange)
 
@@ -39,7 +39,7 @@ Messages can be changed in the in-game config.
 | **`/staffhelp instances`**         | If you can't find someone, make sure you're in the same '/instance'.                                                                                                                                                                        |
 | **`/staffhelp locationroll`**      | Each location has a bonus roll per level 1-20, slots can be rolled for Species Size Bonus, General Bonus: luck, prospect and scale, also Sell and XP bonus.                                                                                 |
 | **`/staffhelp luckscaleprospect`** | Luck boosts fish rarity chance, Scale boosts bigger fish chance, Prospect boosts shard chance: base chance is 1/50.                                                                                                                         |
-| **`/staffhelp manufacturer`        | The Manufacturer is used to increase the stats given by Poles and Reels by a percentage based on the rarity. '/manufacturer' (Mariner Rank)                                                                                                 |
+| **`/staffhelp manufacturer`**      | The Manufacturer is used to increase the stats given by Poles and Reels by a percentage based on the rarity. '/manufacturer' (Mariner Rank)                                                                                                 |
 | **`/staffhelp moonevents`**        | Moon Events occur every full moon and last 10 minutes, Full Moon +120 Bite Speed, Blue Moon +120 Bite Speed and 5x XP, Super Moon +120 Bite Speed and +150 Reel Speed, Blood Moon +120 Bite Speed and 1/300 chance for an infusion capsule. |
 | **`/staffhelp overflow`**          | Type '/overflow' to check if you have any lost loot from previous contests. Make sure you have some free slots in your inventory.                                                                                                           |
 | **`/staffhelp petdrop`**           | Pet Drop odds are, Common 1/750, Rare 1/4000, Epic 1/10000, Legendary 1/30000 and Mythical 1/80000!                                                                                                                                         |
@@ -50,7 +50,7 @@ Messages can be changed in the in-game config.
 | **`/staffhelp rainbow`**           | Rainbows have a 1 in 4 chance to spawn after it stops raining and grants +500 luck and lasts for 3-7 minutes.                                                                                                                               |
 | **`/staffhelp rainshower`**        | Rain can start randomly every 1 to 2 hours, lasts 8-10 minutes and gives +50 Bite Speed.                                                                                                                                                    |
 | **`/staffhelp recipes`**           | Make sure to check out recipes to see the crafting patterns, open your green book and click the Recipes book.                                                                                                                               |
-| **`/staffhelp reconstructor`       | The Reconstructor is used to apply new tech to previously constructed rod parts! '/reconstructer' (Mariner Rank)                                                                                                                            |
+| **`/staffhelp reconstructor`**     | The Reconstructor is used to apply new tech to previously constructed rod parts! '/reconstructer' (Mariner Rank)                                                                                                                            |
 | **`/staffhelp reelbiteline`**      | Reel Speed increases progress per tick, Bite Speed reduces wait time for bites, Line Strength makes catching fish easier.                                                                                                                   |
 | **`/staffhelp scrapper`**          | To scrap your armor pieces you can go to the scrapper at spawn or use '/scrapper' (Sailor Rank) to scrap your pieces and get some shards in return!                                                                                         |
 | **`/staffhelp showitem`**          | You can showcase an item simply by holding it in your hand, then type in chat '[ item]' (no space).                                                                                                                                         |
@@ -73,11 +73,11 @@ Messages can be changed in the in-game config.
 | **`/staffhelp getskin <playername>`** | Will show you a 3D Model of the player skin, and NameMC Profile button + Toggle for Skin Layer |
 
 ## Installation
-1. **Install Fabric Loader** for your Minecraft version (26.1-26.1.2)
+1. **Install Fabric Loader** for your Minecraft version (26.2-26.3)
 2. Download dependencies:
-   - [Fabric API](https://modrinth.com/mod/fabric-api) (26.1-26.1.2)
-   - [Fzzy Config](https://modrinth.com/mod/fzzy-config) (26.1-26.1.2)
-3. Place `Staff Helper-x.x.x+26.1-26.1.2.jar` in your `mods` folder
+   - [Fabric API](https://modrinth.com/mod/fabric-api) (26.2-26.3)
+   - [Fzzy Config](https://modrinth.com/mod/fzzy-config) (26.2-26.3)
+3. Place `Staff Helper-x.x.x+26.2-26.3.jar` in your `mods` folder
 
 ---
 

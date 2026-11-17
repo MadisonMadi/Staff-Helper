@@ -23,7 +23,7 @@ public class CommandRegistry {
                         .executes(ignored -> sendAsPlayer(Configs.messages.artisanMessage)))
 
                 .then(ClientCommands.literal("auction")
-                          .executes(ignored -> sendAsPlayer(Configs.messages.auctionMessage)))
+                        .executes(ignored -> sendAsPlayer(Configs.messages.auctionMessage)))
 
                 .then(ClientCommands.literal("bait")
                         .executes(ignored -> sendAsPlayer(Configs.messages.baitMessage)))

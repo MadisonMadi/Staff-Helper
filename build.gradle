@@ -2,7 +2,6 @@ plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
-
 version = "${project.mod_version}+${project.minecraft_version}-${project.minecraft_version_max}"
 group = project.maven_group
 

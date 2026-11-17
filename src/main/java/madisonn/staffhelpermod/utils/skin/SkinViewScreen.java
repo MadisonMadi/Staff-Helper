@@ -10,7 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -25,6 +25,20 @@ public class SkinViewScreen extends Screen {
 
     private List<String> onlinePlayers = new ArrayList<>();
     private int currentPlayerIndex;
+
+    // Updated because GLFW won't work in 26.3
+    private static final int NOT_FOUND = Integer.MIN_VALUE;
+    private static final int KEY_LEFT = lookupConstant("KEY_LEFT");
+    private static final int KEY_RIGHT = lookupConstant("KEY_RIGHT");
+    private static final int MOUSE_LEFT = lookupConstant("MOUSE_BUTTON_LEFT");
+
+    private static int lookupConstant(String name) {
+        try {
+            return InputConstants.class.getField(name).getInt(null);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return NOT_FOUND;
+        }
+    }
 
     private static final int MODEL_WIDTH = 120;
     private static final int MODEL_HEIGHT = 120;
@@ -238,13 +252,13 @@ public class SkinViewScreen extends Screen {
         guiGraphicsExtractor.fill(0, 0, this.width, this.height, 0x80000000);
     }
 
+    // Updated because GLFW won't work in 26.3
     @Override
     public boolean keyPressed(KeyEvent event) {
-        int key = event.key();
-        if (key == GLFW.GLFW_KEY_ESCAPE) { closeScreen(); return true; }
         if (onlinePlayers.size() > 1) {
-            if (key == GLFW.GLFW_KEY_LEFT) { navigateToPreviousPlayer(); return true; }
-            if (key == GLFW.GLFW_KEY_RIGHT) { navigateToNextPlayer(); return true; }
+            int key = event.key();
+            if (key == KEY_LEFT) { navigateToPreviousPlayer(); return true; }
+            if (key == KEY_RIGHT) { navigateToNextPlayer(); return true; }
         }
         return super.keyPressed(event);
     }
@@ -252,25 +266,29 @@ public class SkinViewScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean dragged) {
         if (super.mouseClicked(event, dragged)) return true;
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            isDragging = true; lastMouseX = event.x(); return true;
+        if (event.button() == MOUSE_LEFT) {
+            isDragging = true;
+            lastMouseX = event.x();
+            return true;
         }
         return false;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) isDragging = false;
+        isDragging = false;
         return super.mouseReleased(event);
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (isDragging && event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateRotation(event.x()); return true;
+        if (isDragging) {
+            updateRotation(event.x());
+            return true;
         }
         return super.mouseDragged(event, dragX, dragY);
     }
+    // end
 
     private void updateRotation(double mouseX) {
         double delta = mouseX - lastMouseX;
