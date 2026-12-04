@@ -169,11 +169,11 @@ public class MessagesConfig extends Config {
     @Name("Tutorial Message")
     public String tutorialMessage = "You can type '/tasks' to get a quick tutorial for the basics of the game. When finished you will receive a common pet from the location that you're in.";
 
-    @Name("Vehicles Message")
-    public String vehiclesMessage = "You can buy vehicles in the building behind spawn to the left, purchase with credits or money, spawn your vehicle with '/vehicles' or walk to a dock to spawn your water vehicles.";
-
     @Name("Variants Message")
     public String variantsMessage = "Variant odds are, Albino 1/5000, Melanistic 1/10000, Trophy 1/15000 and Fabled 1/3000";
+
+    @Name("Vehicles Message")
+    public String vehiclesMessage = "You can buy vehicles in the building behind spawn to the left, purchase with credits or money, spawn your vehicle with '/vehicles' or walk to a dock to spawn your water vehicles.";
 
     @Name("Wiki Message")
     public String wikiMessage = "You can learn more at wiki.fishonmc.net";
