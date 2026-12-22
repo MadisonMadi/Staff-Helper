@@ -1,6 +1,6 @@
 package madisonn.staffhelpermod.utils.skin;
 
-import net.minecraft.util.Util;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -12,6 +12,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
+import java.net.URI;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -208,7 +209,7 @@ public class SkinViewScreen extends Screen {
     }
 
     private void openNameMC() {
-        Util.getPlatform().openUri("https://namemc.com/profile/" + currentPlayerName);
+        ConfirmLinkScreen.confirmLinkNow(this, URI.create("https://namemc.com/profile/" + currentPlayerName));
     }
 
     private void toggleSecondLayer(Button button) {
